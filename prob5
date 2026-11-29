@@ -3765,3 +3765,36 @@ class Solution {
         return true;
     }
 }
+class Solution {
+    public boolean hasAllCodes(String s, int k) {
+        int m = 1 << k; // total possible codes
+        int n = s.length();
+
+        if (n < k || m > (n - k + 1)) {
+            return false;
+        }
+
+        char[] arr = s.toCharArray();
+        boolean[] exist = new boolean[m];
+
+        int num = 0;
+        int allOne = m - 1; 
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+            num = ((num << 1) & allOne) | (arr[i] - '0');
+
+            if (i >= k - 1) {
+                if (!exist[num]) {
+                    exist[num] = true;
+                    count++;
+                    if (count == m) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+}
