@@ -4192,3 +4192,14 @@ class Solution {
         Arrays.sort(edges, (a, b) -> Integer.compare(a[2], b[2]));
 
         // Find the weight of the Minimum Spanning Tree (MST
+        class Solution {
+    public double average(int[] salary) {
+        double x = 0, mx = salary[0], mn = salary[0];
+        for (int i = 0; i < salary.length; i++) {
+            x = x + salary[i];
+            if (salary[i] < mn) mn = salary[i];
+            if (salary[i] > mx) mx = salary[i];
+        }
+        return (x - mx - mn) / (salary.length - 2);
+    }
+}
