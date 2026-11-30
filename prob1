@@ -4145,3 +4145,50 @@ class UnionFind {
         parent[i] = find(i + 1);
     }
 }
+import java.util.*;
+
+// Union-Find class to handle the connected components for Kruskal's algorithm
+class UnionFind {
+    private int[] parent;
+
+    // Constructor initializes the Union-Find structure with `n` nodes
+    public UnionFind(int n) {
+        parent = new int[n];
+        // Initially, each node is its own parent (each node is its own component)
+        for (int i = 0; i < n; i++)
+            parent[i] = i;
+    }
+
+    // Find operation with path compression
+    // This function finds the representative (parent) of a node `p`
+    public int findParent(int p) {
+        // Path compression optimization: make the parent of each node point to the root directly
+        return parent[p] == p ? p : (parent[p] = findParent(parent[p]));
+    }
+
+    // Union operation: connects two components by linking their roots
+    public void union(int u, int v) {
+        int pu = findParent(u), pv = findParent(v);
+        // Make the parent of one root point to the other, effectively connecting the two components
+        parent[pu] = pv;
+    }
+}
+
+// Solution class to find critical and pseudo-critical edges in a Minimum Spanning Tree (MST)
+class Solution {
+    public List<List<Integer>> findCriticalAndPseudoCriticalEdges(int n, int[][] edges) {
+        List<Integer> critical = new ArrayList<>();         // List to store critical edges
+        List<Integer> pseudoCritical = new ArrayList<>();   // List to store pseudo-critical edges
+        
+        // Add the original index of each edge to the edge array to track them after sorting
+        for (int i = 0; i < edges.length; i++) {
+            int[] edge = edges[i];
+            edge = Arrays.copyOf(edge, edge.length + 1); // Extend the edge array to hold the index
+            edge[3] = i; // Store the original index of the edge
+            edges[i] = edge; // Update the edge array
+        }
+        
+        // Sort edges by their weight in ascending order
+        Arrays.sort(edges, (a, b) -> Integer.compare(a[2], b[2]));
+
+        // Find the weight of the Minimum Spanning Tree (MST
