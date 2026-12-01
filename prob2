@@ -3446,3 +3446,97 @@ class Solution {
         return ans;
     }
 }
+class Solution {
+    int n;
+    int k;
+    List<Integer>[] graph;
+    Map<String, Integer> memo = new HashMap<>();
+
+    public int minNumberOfSemesters(int n, int[][] relations, int k) {
+        this.n = n;
+        this.k = k;
+
+        graph = new ArrayList[n];
+        for (int i = 0; i < n; i++) {
+            graph[i] = new ArrayList<>();
+        }
+
+        int[] indeg = new int[n];
+
+        for (int[] x : relations) {
+            int preq = x[0] - 1;
+            int next = x[1] - 1;
+
+            graph[preq].add(next);
+            indeg[next]++;
+        }
+
+        int mask = (1 << n) - 1;
+
+        return dfs(mask, indeg);
+    }
+
+    private int dfs(int mask, int[] indeg) {
+        if (mask == 0) {
+            return 0;
+        }
+
+        String key = mask + "#" + Arrays.toString(indeg);
+
+        if (memo.containsKey(key)) {
+            return memo.get(key);
+        }
+
+        List<Integer> available = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            if ((mask & (1 << i)) != 0 && indeg[i] == 0) {
+                available.add(i);
+            }
+        }
+
+        int take = Math.min(k, available.size());
+
+        List<List<Integer>> choices = new ArrayList<>();
+        combination(available, 0, new ArrayList<>(), choices, take);
+
+        int ans = Integer.MAX_VALUE;
+
+        for (List<Integer> x : choices) {
+            int newmask = mask;
+            int[] newindeg = indeg.clone();
+
+            for (int course : x) {
+                newmask ^= (1 << course);
+
+                for (int child : graph[course]) {
+                    newindeg[child]--;
+                }
+            }
+
+            ans = Math.min(ans, 1 + dfs(newmask, newindeg));
+        }
+
+        memo.put(key, ans);
+        return ans;
+    }
+
+    private void combination(
+        List<Integer> available,
+        int idx,
+        List<Integer> temp,
+        List<List<Integer>> ans,
+        int take
+    ) {
+        if (temp.size() == take) {
+            ans.add(new ArrayList<>(temp));
+            return;
+        }
+
+        for (int j = idx; j < available.size(); j++) {
+            temp.add(available.get(j));
+            combination(available, j + 1, temp, ans, take);
+            temp.remove(temp.size() - 1);
+        }
+    }
+}
