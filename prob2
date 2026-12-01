@@ -3615,3 +3615,24 @@ class Solution {
         return res;
     }
 }
+class Solution {
+    public int findMaxValueOfEquation(int[][] points, int k) {
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        int maxSum = Integer.MIN_VALUE;
+
+        for (int[] p : points) {
+            int x = p[0], y = p[1];
+
+            while (!q.isEmpty() && x - q.peekFirst()[1] > k) q.pollFirst();
+
+            if (!q.isEmpty()) {
+                maxSum = Math.max(maxSum, x + y + q.peekFirst()[0]);
+            }
+
+            while (!q.isEmpty() && q.peekLast()[0] <= y - x) q.pollLast();
+            q.offerLast(new int[]{y - x, x});
+        }
+
+        return maxSum;
+    }
+}
