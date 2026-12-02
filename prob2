@@ -3946,3 +3946,75 @@ class Solution {
         return (int) total;
     }
 }
+class Solution {
+
+    static class Pair {
+        int node;
+        double prob;
+
+        Pair(int node, double prob) {
+            this.node = node;
+            this.prob = prob;
+        }
+    }
+
+    public double maxProbability(int n, int[][] edges,
+                                 double[] succProb,
+                                 int start, int end) {
+
+        List<List<Pair>> graph = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            graph.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < edges.length; i++) {
+            int u = edges[i][0];
+            int v = edges[i][1];
+            double p = succProb[i];
+
+            graph.get(u).add(new Pair(v, p));
+            graph.get(v).add(new Pair(u, p));
+        }
+
+        double[] best = new double[n];
+
+        PriorityQueue<Pair> pq =
+            new PriorityQueue<>((a, b) ->
+                Double.compare(b.prob, a.prob)); 
+
+        best[start] = 1.0;
+        pq.offer(new Pair(start, 1.0));
+
+        while (!pq.isEmpty()) {
+
+            Pair cur = pq.poll();
+
+            int u = cur.node;
+            double prob = cur.prob;
+
+            if (u == end) {
+                return prob;
+            }
+
+            if (prob < best[u]) {
+                continue;
+            }
+
+            for (Pair nbr : graph.get(u)) {
+
+                int v = nbr.node;
+                double edgeProb = nbr.prob;
+
+                double newProb = prob * edgeProb;
+
+                if (newProb > best[v]) {
+                    best[v] = newProb;
+                    pq.offer(new Pair(v, newProb));
+                }
+            }
+        }
+
+        return 0.0;
+    }
+}
