@@ -4393,3 +4393,8 @@ private double distanceSum(double x, double y, int[][] positions) {
 	}
 	return res;
 }
+class Solution {
+    public int numWaterBottles(int b, int n) {
+        return b + (b - 1) / (n - 1);
+    }
+}
