@@ -4106,3 +4106,30 @@ class Solution {
         return false;
     }
 }
+class Solution {
+  // Memo: n -> minimum days (the result depends only on n, so it can be shared)
+  private static final HashMap<Integer, Integer> dp = new HashMap<>();
+
+  private int dfs(int n) {
+    // 0 oranges take 0 days, 1 orange takes 1 day
+    if (n <= 1) {
+      return n;
+    }
+
+    // Return the cached result
+    if (dp.containsKey(n)) {
+      return dp.get(n);
+    }
+
+    // Eat n % 2 (or n % 3) singles first, then take the bulk move
+    int result = 1 + Math.min(n % 2 + this.dfs(n / 2), n % 3 + this.dfs(n / 3));
+
+    dp.put(n, result);
+
+    return result;
+  }
+
+  public int minDays(int n) {
+    return this.dfs(n);
+  }
+}
