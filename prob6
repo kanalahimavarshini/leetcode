@@ -4061,3 +4061,8 @@ class Solution {
         return false;
     }
 }
+class Solution {
+    public int minOperations(int n) {
+        return n * n / 4;
+    }
+}
