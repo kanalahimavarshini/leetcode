@@ -4556,3 +4556,38 @@ class ThroneInheritance {
         }
     }
 }
+class Solution {
+    public int maximumRequests(int n, int[][] requests) {
+        int m = requests.length;
+        int ans = 0;
+
+        for (int mask = 0; mask < (1 << m); mask++) {
+            int[] balance = new int[n];
+            int count = 0;
+
+            for (int i = 0; i < m; i++) {
+                if ((mask & (1 << i)) != 0) {
+                    count++;
+
+                    balance[requests[i][0]]--;
+                    balance[requests[i][1]]++;
+                }
+            }
+
+            boolean valid = true;
+
+            for (int x : balance) {
+                if (x != 0) {
+                    valid = false;
+                    break;
+                }
+            }
+
+            if (valid) {
+                ans = Math.max(ans, count);
+            }
+        }
+
+        return ans;
+    }
+}
