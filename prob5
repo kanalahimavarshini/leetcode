@@ -4642,3 +4642,28 @@ class ParkingSystem {
         return false;
     }
 }
+class Solution {
+    public List<String> alertNames(String[] kn, String[] kt) {
+        Map<String,List<Integer>> map=new HashMap<>();
+        for(int i=0;i<kn.length;i++) {
+            String x=kn[i];
+            String t[]=kt[i].split(":");
+            int time=Integer.parseInt(t[0])*60+Integer.parseInt(t[1]);
+            map.computeIfAbsent(x,k->new ArrayList<>()).add(time);
+        }
+        List<String> ans=new ArrayList<>();
+        for(String name : map.keySet()) {
+            List<Integer> times=map.get(name);
+            Collections.sort(times);
+            for(int i=2;i<times.size();i++) {
+                int diff=times.get(i)-times.get(i-2);
+                if(diff<=60) {
+                    ans.add(name);
+                    break;
+                }
+            }
+        }
+        Collections.sort(ans);
+        return ans;
+    }
+}
