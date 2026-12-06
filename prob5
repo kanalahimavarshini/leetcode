@@ -4263,3 +4263,85 @@ class Solution {
         return minLength == nums.length ? -1 : minLength;
     }
 }
+class Solution {
+    public boolean isPrintable(int[][] targetGrid) {
+        int m = targetGrid.length;
+        int n = targetGrid[0].length;
+
+        //sR,sC,eR,eC
+        int[][] bounds = new int[61][4];
+
+        for(int i=1;i<=60;i++) {
+            bounds[i][0] = Integer.MAX_VALUE;
+            bounds[i][1] = Integer.MAX_VALUE;
+            bounds[i][2] = Integer.MIN_VALUE;
+            bounds[i][3] = Integer.MIN_VALUE;
+        }
+
+        for(int r=0;r<m;r++) {
+            for(int c=0;c<n;c++) {
+                int clr = targetGrid[r][c];
+
+                bounds[clr][0] = Math.min(bounds[clr][0],r);
+                bounds[clr][1] = Math.min(bounds[clr][1],c);
+                bounds[clr][2] = Math.max(bounds[clr][2],r);
+                bounds[clr][3] = Math.max(bounds[clr][3],c);
+            }
+        }
+
+        boolean[][] hasEdge = new boolean[61][61];
+        int[] indegree = new int[61];
+
+        for(int clr=1;clr<=60;clr++) {
+            int sR = bounds[clr][0];
+            int sC = bounds[clr][1];
+            int eR = bounds[clr][2];
+            int eC = bounds[clr][3];
+
+            if(sR == Integer.MAX_VALUE)
+                continue;
+
+            for(int r=sR;r<=eR;r++) {
+                for(int c=sC;c<=eC;c++) {
+                    int newClr = targetGrid[r][c];
+
+                    if(newClr != clr && !hasEdge[clr][newClr]) {
+                        hasEdge[clr][newClr] = true;
+                        indegree[newClr]++;
+                    }
+                }
+            }
+        }
+
+        Queue<Integer> q = new LinkedList<>();
+        int coloured = 0;
+
+        for(int clr=1;clr<=60;clr++) {
+            if(bounds[clr][0] != Integer.MAX_VALUE) {
+                coloured++;
+                if(indegree[clr] == 0)
+                    q.offer(clr);
+            }
+        }
+
+        while(!q.isEmpty()) {
+            
+            int clr = q.poll();
+            System.out.println(":"+clr);
+            coloured--;
+
+            for(int nxtClr=1;nxtClr<=60;nxtClr++) {
+                if(clr == nxtClr)
+                    continue;
+                
+                if(hasEdge[clr][nxtClr]) {
+                    if(--indegree[nxtClr] == 0)
+                        q.offer(nxtClr);
+                }
+            }
+
+        }
+
+        return coloured == 0;
+    }
+}
