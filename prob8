@@ -4344,3 +4344,55 @@ class Solution {
         return ans;
     }
 }
+import java.util.*;
+
+class Solution {
+    public String findLexSmallestString(String s, int a, int b) {
+        Queue<String> queue = new LinkedList<>();
+        Set<String> visited = new HashSet<>();
+
+        String answer = s;
+
+        queue.offer(s);
+        visited.add(s);
+
+        while (!queue.isEmpty()) {
+            String curr = queue.poll();
+
+            if (curr.compareTo(answer) < 0) {
+                answer = curr;
+            }
+
+            String addString = addOperation(curr, a);
+
+            if (visited.add(addString)) {
+                queue.offer(addString);
+            }
+
+            String rotateString = rotateOperation(curr, b);
+
+            if (visited.add(rotateString)) {
+                queue.offer(rotateString);
+            }
+        }
+
+        return answer;
+    }
+
+    private String addOperation(String s, int a) {
+        char[] arr = s.toCharArray();
+
+        for (int i = 1; i < arr.length; i += 2) {
+            int digit = arr[i] - '0';
+            digit = (digit + a) % 10;
+            arr[i] = (char) ('0' + digit);
+        }
+
+        return new String(arr);
+    }
+
+    private String rotateOperation(String s, int b) {
+        int n = s.length();
+        return s.substring(n - b) + s.substring(0, n - b);
+    }
+}
