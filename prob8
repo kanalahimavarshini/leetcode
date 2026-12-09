@@ -5209,3 +5209,108 @@ class Solution {
         return longest == -1 ? -1 : n - longest;
     }
 }
+import java.util.*;
+
+class Solution {
+
+    int m, n;
+    Map<String, Integer> memo = new HashMap<>();
+    List<int[]> masks = new ArrayList<>();
+    List<Integer> maskIntro = new ArrayList<>();
+    List<Integer> maskExtro = new ArrayList<>();
+    List<Integer> innerScore = new ArrayList<>();
+
+    public int getMaxGridHappiness(int m, int n, int introvertsCount, int extrovertsCount) {
+        this.m = m;
+        this.n = n;
+
+        int maxMask = (int) Math.pow(3, n);
+
+        // Precompute all row masks
+        for (int mask = 0; mask < maxMask; mask++) {
+            int[] cells = decode(mask);
+            masks.add(cells);
+
+            int intro = 0, extro = 0;
+            int score = 0;
+
+            for (int i = 0; i < n; i++) {
+                if (cells[i] == 1) {
+                    intro++;
+                    score += 120;
+                }
+                if (cells[i] == 2) {
+                    extro++;
+                    score += 40;
+                }
+
+                if (i > 0) {
+                    score += interaction(cells[i], cells[i - 1]);
+                }
+            }
+
+            maskIntro.add(intro);
+            maskExtro.add(extro);
+            innerScore.add(score);
+        }
+
+        return dfs(0, 0, introvertsCount, extrovertsCount);
+    }
+
+    private int dfs(int row, int prevMask, int introLeft, int extroLeft) {
+        if (row == m) return 0;
+
+        String key = row + "," + prevMask + "," + introLeft + "," + extroLeft;
+        if (memo.containsKey(key)) return memo.get(key);
+
+        int res = 0;
+
+        for (int mask = 0; mask < masks.size(); mask++) {
+            if (maskIntro.get(mask) > introLeft || maskExtro.get(mask) > extroLeft)
+                continue;
+
+            int score = innerScore.get(mask);
+            score += crossScore(prevMask, mask);
+
+            res = Math.max(res,
+                    score + dfs(row + 1,
+                            mask,
+                            introLeft - maskIntro.get(mask),
+                            extroLeft - maskExtro.get(mask)));
+        }
+
+        memo.put(key, res);
+        return res;
+    }
+
+    private int crossScore(int prevMask, int curMask) {
+        int[] prev = decode(prevMask);
+        int[] cur = masks.get(curMask);
+
+        int score = 0;
+        for (int i = 0; i < n; i++) {
+            score += interaction(prev[i], cur[i]);
+        }
+        return score;
+    }
+
+    private int interaction(int a, int b) {
+        if (a == 0 || b == 0) return 0;
+
+        if (a == 1 && b == 1) return -60;
+        if (a == 1 && b == 2) return -10;
+        if (a == 2 && b == 1) return -10;
+        if (a == 2 && b == 2) return 40;
+
+        return 0;
+    }
+
+    private int[] decode(int mask) {
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = mask % 3;
+            mask /= 3;
+        }
+        return arr;
+    }
+}
