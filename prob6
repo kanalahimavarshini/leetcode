@@ -4605,3 +4605,43 @@ class Solution {
         }
         return String.valueOf(ans);
     }
+    class Solution {
+    public int waysToMakeFair(int[] nums) {
+        int n = nums.length;
+        int [] pre = new int[n];
+        int [] pro = new int[n];
+        if(n == 1) return 1;
+        pre[0] = nums[0];
+        pro[1] = nums[1];
+        pre[1] = pre[0];
+        for(int i = 2; i < n; i++) {
+            pre[i] = pre[i - 1];
+            pro[i] = pro[i - 1];
+            if(i % 2 == 0){
+                pre[i] += nums[i];
+            }
+            else{
+                pro[i] += nums[i];
+            }
+        }
+        int ans = 0;
+        for(int i = 0; i < n; i++){
+            int evenafter =  0;
+            int oddafter = 0;
+            if(i !=  n - 1){
+                 evenafter = pre[n - 1] - pre[i];
+                 oddafter = pro[n - 1] - pro[i];
+            }
+            int osum = evenafter;
+            int esum = oddafter;
+            if(i != 0){
+                osum += pro[i - 1];
+                esum += pre[i - 1];
+            }
+            if(osum == esum){
+                ans++;
+            }
+        }
+        return ans;
+    }
+}
