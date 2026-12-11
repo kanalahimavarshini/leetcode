@@ -5195,3 +5195,6 @@ class Solution {
         return ans;
     }
 }
+public String reformatNumber(String number) {
+    return number.replaceAll("\\D", "").replaceAll("...?(?=..)", "$0-");
+}
