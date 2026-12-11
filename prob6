@@ -5163,3 +5163,35 @@ class Solution {
         return dp[N-1];
     }
 }
+class Solution {
+    public int maxHeight(int[][] cuboids) {
+        // rearrange each cuboid such that their dimensions are sorted
+        int n = cuboids.length;
+        for(int i=0; i < n; i++){
+            Arrays.sort(cuboids[i]);
+        }
+        Arrays.sort(cuboids, (a, b) -> {
+            if(a[0] != b[0]){
+                return Integer.compare(b[0], a[0]);
+            }
+            if(a[1] != b[1]){
+                return Integer.compare(b[1], a[1]);
+            }
+            return Integer.compare(b[2], a[2]);
+        });
+        int[] dp = new int[n];
+        int ans = 0;
+        for(int i=n-1; i >= 0; i--){
+            dp[i] = cuboids[i][2];
+            for(int j=i+1; j < n; j++){
+                if( (cuboids[j][0] <= cuboids[i][0])
+                && (cuboids[j][1] <= cuboids[i][1]) 
+                && (cuboids[j][2] <= cuboids[i][2])){
+                    dp[i] = Math.max(dp[i], cuboids[i][2] + dp[j]);
+                }
+            }
+            ans = Math.max(ans, dp[i]);
+        }
+        return ans;
+    }
+}
