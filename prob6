@@ -5135,3 +5135,8 @@ class Solution {
         return dp[boxes.length];
     }
 }
+class Solution {
+    public int numberOfMatches(int n) {
+        return n - 1;
+    }
+}
