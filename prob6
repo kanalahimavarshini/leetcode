@@ -5213,3 +5213,23 @@ public int maximumUniqueSubarray(int[] nums) {
 
 	return maxScore;
 }
+class Solution {
+    public int maxResult(int[] nums, int k) {
+        ArrayDeque<Integer> q = new ArrayDeque<>();
+        q.offer(0);
+
+        for (int i = 1; i < nums.length; i++) {
+            if (q.peek() < i - k) q.poll();              // evict out-of-window index
+
+            nums[i] = nums[i] + nums[q.peek()];          // dp[i] = nums[i] + window max
+
+            while (!q.isEmpty() && nums[q.peekLast()] <= nums[i]) {
+                q.pollLast();                            // drop dominated indices
+            }
+
+            q.offer(i);
+        }
+
+        return nums[nums.length - 1];
+    }
+}
