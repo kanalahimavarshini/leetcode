@@ -3962,3 +3962,25 @@ class Solution {
         return time_waiting / n;
     }
 }
+class Solution {
+    public String maximumBinaryString(String binary) {
+        // Pattern Observation Based Sawaal
+        int n = binary.length();
+        int first_zero_idx = -1;
+        int total_zeroes = 0;
+        for(int i=0; i<n; i++){
+            if(binary.charAt(i)=='0'){
+                if(first_zero_idx==-1) first_zero_idx = i;
+                total_zeroes++;
+            }
+        }
+
+        StringBuilder sb = new StringBuilder(); // build final ans
+        int final_zero_idx = first_zero_idx + total_zeroes-1; // 0 only at this idx
+        for(int i=0; i<n; i++){
+            if(i==final_zero_idx) sb.append('0');
+            else sb.append('1');
+        }
+        return sb.toString(); // ans
+    }
+}
