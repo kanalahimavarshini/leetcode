@@ -5026,3 +5026,24 @@ class Solution {
         }
     }
 }
+class Solution {
+    public int minimumBoxes(int n) {
+        int sum = 1;
+        int base = 1;
+        int row = 1;
+
+        while (sum < n) {
+            row++;
+            base += row;
+            sum += base;
+        }
+
+        while (sum > n) {
+            sum -= row;
+            row--;
+            base--;
+        }
+
+        return base + (sum < n ? 1 : 0);
+    }
+}
