@@ -4931,3 +4931,26 @@ class Solution {
         return res;
     }
 }
+class Solution {
+    public String maximumTime(String time) {
+        char[] r = time.toCharArray();
+
+        if (r[0] == '?') {
+            r[0] = r[1] <= '3' || r[1] == '?' ? '2' : '1';
+        }
+
+        if (r[1] == '?') {
+            r[1] = r[0] == '2' ? '3' : '9';
+        }
+
+        if (r[3] == '?') {
+            r[3] = '5';
+        }
+
+        if (r[4] == '?') {
+            r[4] = '9';
+        }
+
+        return new String(r);
+    }
+}
