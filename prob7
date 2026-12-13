@@ -4424,3 +4424,56 @@ class Solution {
         return arr;
     }
 }
+class Solution {
+    public ListNode swapNodes(ListNode head, int k) {
+        /*if only one element is present or empty list
+         just return it with no swapping*/
+        if (head == null || head.next == null)
+            return head;
+        //Slow and fast vars
+        ListNode slow = head;
+        ListNode fast = head;
+        ListNode prev1 = null;
+        ListNode next1 = head.next;
+        ListNode first = null;
+        //previous and next for the k-th element from the BACK
+        ListNode prev2 = null;
+        ListNode next2 = head.next; 
+        for(int i = 0; i < k-1 && fast.next != null;i++){
+            prev1 = fast;
+            fast = fast.next;
+            next1 = fast.next;
+        }
+        if(fast.next == null){ // to address the issue of k >= the size of the list
+            fast = head;
+            prev1 = null;
+            next1 = fast.next;
+        }
+        first = fast; 
+        while(fast.next != null){
+            prev2 = slow;
+            slow = slow.next;
+            next2 = slow.next;
+            fast = fast.next;
+        }
+        System.out.println(slow.val);
+        if(slow != next1){ // if they are beside each other
+            slow.next = next1;
+            prev2.next = first;
+        }else{
+            slow.next = first;
+        }
+        if(next2!=first)
+            first.next = next2;
+        else{
+            first.next = slow;
+            return head;
+        }
+        if(prev1!= null){ // if we are swapping last and first elements
+            prev1.next = slow;
+        }else{
+            head = slow;
+        }
+        return head;
+    }
+}
