@@ -4320,3 +4320,21 @@ class Solution {
         return high;
     }
 }
+class Solution {
+    public int countBalls(int lowLimit, int highLimit) {
+        int res = 0;
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for(int i=lowLimit; i<highLimit+1; i++) {
+            int r = i, dig = 0;
+            while(r > 0) {
+                dig += r % 10;
+                r /= 10; 
+            }
+            if(map.containsKey(dig)) map.put(dig, (map.get(dig) + 1));
+            else map.put(dig, 1);
+            res = Math.max(res, map.get(dig));
+        }
+        return res;
+    }
+}
