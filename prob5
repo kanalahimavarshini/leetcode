@@ -4803,3 +4803,99 @@ class Solution {
         return (int) ((diff+limit-1)/limit);
     }
 }
+class Solution {
+
+    private static final int MOD = 1_000_000_007;
+
+    static class Pair {
+        int node;
+        long dist;
+
+        Pair(int node, long dist) {
+            this.node = node;
+            this.dist = dist;
+        }
+    }
+
+    List<List<int[]>> graph;
+    long[] dist;
+    Integer[] memo;
+
+    public int countRestrictedPaths(int n, int[][] edges) {
+
+        graph = new ArrayList<>();
+
+        for (int i = 0; i <= n; i++) {
+            graph.add(new ArrayList<>());
+        }
+
+        for (int[] e : edges) {
+            int u = e[0];
+            int v = e[1];
+            int w = e[2];
+
+            graph.get(u).add(new int[]{v, w});
+            graph.get(v).add(new int[]{u, w});
+        }
+
+        dist = new long[n + 1];
+        Arrays.fill(dist, Long.MAX_VALUE);
+
+        PriorityQueue<Pair> pq =
+            new PriorityQueue<>((a, b) ->
+                Long.compare(a.dist, b.dist));
+
+        dist[n] = 0;
+        pq.offer(new Pair(n, 0));
+
+        while (!pq.isEmpty()) {
+
+            Pair cur = pq.poll();
+
+            int u = cur.node;
+
+            if (cur.dist > dist[u]) continue;
+
+            for (int[] nbr : graph.get(u)) {
+
+                int v = nbr[0];
+                int wt = nbr[1];
+
+                if (dist[u] + wt < dist[v]) {
+                    dist[v] = dist[u] + wt;
+                    pq.offer(new Pair(v, dist[v]));
+                }
+            }
+        }
+
+        memo = new Integer[n + 1];
+
+        return dfs(1, n);
+    }
+
+    private int dfs(int u, int n) {
+
+        if (u == n) {
+            return 1;
+        }
+
+        if (memo[u] != null) {
+            return memo[u];
+        }
+
+        long ways = 0;
+
+        for (int[] nbr : graph.get(u)) {
+
+            int v = nbr[0];
+
+            if (dist[u] > dist[v]) {
+                ways += dfs(v, n);
+                ways %= MOD;
+            }
+        }
+
+        memo[u] = (int) ways;
+        return memo[u];
+    }
+}
