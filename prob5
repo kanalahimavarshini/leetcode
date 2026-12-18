@@ -5277,3 +5277,28 @@ class Solution {
         return left + mid + right <= maxSum;
     }
 }
+class Solution {
+    private int helper(int[] nums, int range) {
+        Map<Integer, Integer> map1 = new HashMap<>();
+        Map<Integer, Integer> map2 = new HashMap<>();
+        for (int num : nums) {
+            map1.put(num, map1.getOrDefault(num, 0) + 1);
+        }
+
+        int res = 0;
+        while (range > 0) {
+            for (int key : map1.keySet()) {
+                int val = map1.get(key);
+                map2.put(key >> 1, map2.getOrDefault(key >> 1, 0) + val);
+                if ((range & 1) > 0) {
+                    res += val * map1.getOrDefault((range - 1) ^ key, 0);
+                }
+            }
+
+            map1 = map2;
+            map2 = new HashMap<>();
+            range >>= 1;
+        }
+
+        return res / 2;
+    }
