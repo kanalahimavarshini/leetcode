@@ -5456,3 +5456,22 @@ class Solution {
         return reversedNum;
     }    
 }
+public int maxHappyGroups(int batchSize, int[] groups) {
+        int[] count = new int[batchSize];
+        for(int x : groups){
+            count[x % batchSize]++;
+        }
+        return dfs(count, 0, 0, groups.length);
+    }
+    public int dfs(int[] count, int preSum, int i, int n) {
+        if (i == n) return 0; // attention there the n is groups.length  not batch size, because we need to process all groups 
+        int ret = 0;
+        int bonus = preSum % count.length == 0 ? 1 : 0;
+        for (int j = 0; j < count.length; j++) {
+            if (count[j] == 0) continue;
+            count[j]--;
+            ret = Math.max(ret, dfs(count, preSum + j, i + 1, n));
+            count[j]++;
+        }
+        return ret + bonus;
+    }
