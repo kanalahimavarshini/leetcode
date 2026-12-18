@@ -5486,3 +5486,26 @@ public int maxHappyGroups(int batchSize, int[] groups) {
         return s;
     }
 }
+class Solution {
+    public int[] findingUsersActiveMinutes(int[][] logs, int k) {
+        Map<Integer, HashSet<Integer>>timeMap = new HashMap<>();
+        for(int[] v : logs)
+        {
+            int id = v[0];
+            int time = v[1];
+            timeMap.putIfAbsent(id, new HashSet<>());
+            timeMap.get(id).add(time);
+        }
+
+        int[] answer = new int[k];
+
+        for (HashSet<Integer> times : timeMap.values()) {
+            int totalMinutes = times.size();
+
+            if (totalMinutes >= 1 && totalMinutes <= k) {
+                answer[totalMinutes - 1]++;
+            } 
+        }
+        return answer;
+    }
+}
