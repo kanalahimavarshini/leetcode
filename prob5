@@ -5726,3 +5726,14 @@ class Solution {
         return ans;
     }
 }
+public int makeStringSorted(String s) {
+	int[] occurrences = new int[26];
+	populateOccurrences(occurrences, s);
+	return 0;
+}
+
+public void populateOccurrences(int[] occurrences, String s) {
+	for(char c: s.toCharArray()) {
+		occurrences[c - 'a'] += 1;
+	}
+}
