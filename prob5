@@ -5644,3 +5644,18 @@ class Solution {
         return b == 0 ? a : gcd(b, a % b);
     }
 }
+class Solution {
+    public int minOperations(int[] nums) {
+        int n = nums.length;
+        int x = nums[0];
+        int cnt = 0;
+        for (int i = 1; i < n; i++) {
+            if (x < nums[i]) x = nums[i];
+            else {
+                x++;
+                cnt += x - nums[i];
+            }
+        }
+        return cnt;
+    }
+}
