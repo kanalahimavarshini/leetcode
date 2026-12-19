@@ -5766,3 +5766,46 @@ class Solution {
         return count;
     }
 }
+class Solution {
+    public int[] getOrder(int[][] tasks) {
+        PriorityQueue<int[]> pq= new PriorityQueue<>(
+            (a,b)->{
+                if(a[1]==b[1]) return Integer.compare(a[2],b[2]);
+                return Integer.compare(a[1],b[1]);
+            }
+        );
+        int n= tasks.length;
+        int[][] arr = new int[n][3];
+        for (int i = 0; i < n; i++) {
+            arr[i] = new int[]{tasks[i][0], tasks[i][1], i};
+        }
+        Arrays.sort(arr, (a, b) -> Integer.compare(a[0], b[0]));
+        int[] ans= new int[n];
+        long time=0;
+        int j=0;
+        for(int i=0; i<n; i++){
+            if(j<n && pq.isEmpty()){
+                time = Math.max(time, arr[j][0]);
+                while(j<n && arr[j][0]<=time){
+                    pq.add(arr[j]);
+                    j++;
+                }
+            }
+            if(j>=n){
+                while(i<n){
+                    ans[i]= pq.poll()[2];
+                    i++;
+                }
+                break;
+            }
+            int[] curr= pq.poll();
+            time+= curr[1];
+            ans[i]= curr[2];
+            while(j<n && arr[j][0]<=time){
+                pq.add(new int[]{arr[j][0], arr[j][1], arr[j][2]});
+                j++;
+            }
+        }   
+        return ans;
+    }
+}
