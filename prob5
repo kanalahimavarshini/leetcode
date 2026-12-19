@@ -5809,3 +5809,18 @@ class Solution {
         return ans;
     }
 }
+class Solution {
+    public int getXORSum(int[] arr1, int[] arr2) {
+        
+        int xarr1 = 0;
+        int xarr2 = 0;
+
+        for(int a : arr1)
+            xarr1 ^= a;
+        
+        for(int a : arr2)
+            xarr2 ^= a;
+        
+        return xarr1 & xarr2;
+    }
+}
