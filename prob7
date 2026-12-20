@@ -5341,3 +5341,45 @@ public int maxSumMinProduct(int[] n) {
     }
     return (int)(res % 1000000007);
 }
+class Solution {
+    public int largestPathValue(String colors, int[][] edges) {
+        int n = colors.length();
+        List<Integer>[] adj = new List[n];
+        for (int i = 0; i < n; ++i) adj[i] = new ArrayList<>();
+        for (int[] e : edges) adj[e[0]].add(e[1]);
+        
+        int[][] count = new int[n][26];
+        int[] vis = new int[n];
+
+        class DFS {
+            int dfs(int node) {
+                if (vis[node] == 1) return Integer.MAX_VALUE;
+                if (vis[node] == 2) return max(count[node]);
+                vis[node] = 1;
+                for (int nei : adj[node]) {
+                    if (dfs(nei) == Integer.MAX_VALUE) return Integer.MAX_VALUE;
+                    for (int c = 0; c < 26; c++)
+                        count[node][c] = Math.max(count[node][c], count[nei][c]);
+                }
+                count[node][colors.charAt(node) - 'a']++;
+                vis[node] = 2;
+                return max(count[node]);
+            }
+
+            int max(int[] arr) {
+                int m = 0;
+                for (int x : arr) m = Math.max(m, x);
+                return m;
+            }
+        }
+
+        DFS solver = new DFS();
+        int ans = 0;
+        for (int i = 0; i < n; ++i) {
+            int val = solver.dfs(i);
+            if (val == Integer.MAX_VALUE) return -1;
+            ans = Math.max(ans, val);
+        }
+        return ans;
+    }
+}
