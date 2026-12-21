@@ -5514,3 +5514,25 @@ public int minSwaps(String s) {
         }
         return swaps;
     }
+    class FindSumPairs {
+    int[] n1, n2;
+
+    public FindSumPairs(int[] nums1, int[] nums2) {
+        n1 = nums1;
+        n2 = nums2;
+    }
+
+    public void add(int index, int val) {
+        n2[index] += val;
+    }
+
+    public int count(int tot) {
+        int res = 0;
+        for (int x : n1) {
+            for (int y : n2) {
+                if (x + y == tot) res++;
+            }
+        }
+        return res;
+    }
+}
