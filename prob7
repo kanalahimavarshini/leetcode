@@ -5760,3 +5760,18 @@ public int minimumXORSum(int[] nums1, int[] nums2) {
     Arrays.fill(dp, Integer.MAX_VALUE);
     return dfs(dp, nums1, nums2, 0, 0);
 }
+class Solution {
+    public boolean isSumEqual(String firstWord, String secondWord, String targetWord) {
+        return summation(firstWord) + summation(secondWord) == summation(targetWord);
+    }
+
+    private int summation(String word) {
+        int res = 0;
+        int multiplier = 1;
+        for (int i = word.length() - 1; i >= 0; i--) {
+            res += (word.charAt(i) - 'a') * multiplier;
+            multiplier *= 10;
+        }
+        return res;
+    }
+}
