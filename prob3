@@ -3817,3 +3817,31 @@ class Solution {
         return ans;
     }
 }
+class Solution {
+    public int minSkips(int[] dist, int speed, int hoursBefore) {
+        int[] dp = new int[dist.length+1]; // 0 .. j skips
+         }
+        
+        for (int i = 0; i < dist.length; i++) {
+            for (int j = dp.length - 1; j >= 0; j--) {
+                int notToSkip = (dp[j] + dist[i] + speed - 1) / speed * speed;
+                int toSkip = j - 1 >= 0 ? dp[j-1] + dist[i] : notToSkip; // if j == 0, cannot skip
+                
+                if (i == dist.length - 1) {
+                    dp[j] = dp[j] + dist[i];
+                } else {
+                    dp[j] = Math.min(toSkip, notToSkip);
+                }
+            }
+        }
+        
+        
+        for (int j = 0; j < dp.length; j++) {
+            if (dp[j] <= hoursBefore * speed ) {
+                return j;
+            }
+        }
+        return -1;
+        
+    }
+}
