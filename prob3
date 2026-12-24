@@ -4488,3 +4488,12 @@ public int countPalindromicSubsequence(String s) {
             res += s.substring(first[i] + 1, last[i]).chars().distinct().count();
     return res;
 }
+for (int col = 2; col <= n; col++) {
+    for (int i : good) {
+        long sum = 0;
+        for (int j : good) 
+            if (rowValid[i][j] == 1) 
+                sum += dp[col-1][j];
+        dp[col][i] = (int)(sum % mod);
+            }
+        }
