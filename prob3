@@ -4363,3 +4363,49 @@ class Solution {
         return y == 0 ? x : gcd(y, x % y);
     }
 }
+class Solution {
+    public int nearestExit(char[][] maze, int[] entrance) {
+        int m = maze.length;
+        int n = maze[0].length;
+
+        Queue<int[]> q = new ArrayDeque<>();
+        q.offer(new int[]{entrance[0], entrance[1], 0});
+
+        while (!q.isEmpty()) {
+            int[] curr = q.poll();
+
+            int i = curr[0];
+            int j = curr[1];
+            int cost = curr[2];
+
+            maze[i][j] = '+';
+
+            if (cost > 0 && (
+                i == 0 || j == 0 ||
+                i == m - 1 || j == n - 1
+            )) return cost;
+
+            if (i > 0 && maze[i-1][j] != '+') {
+                q.offer(new int[]{i-1, j, cost+1});
+                maze[i-1][j] = '+';
+            }
+
+            if (j > 0 && maze[i][j-1] != '+') {
+                q.offer(new int[]{i, j-1, cost+1});
+                maze[i][j-1] = '+';
+            }
+
+            if (i < m-1 && maze[i+1][j] != '+') {
+                q.offer(new int[]{i+1, j, cost+1});
+                maze[i+1][j] = '+';
+            }
+
+            if (j < n-1 && maze[i][j+1] != '+') {
+                q.offer(new int[]{i, j+1, cost+1});
+                maze[i][j+1] = '+';
+            }
+        }
+
+        return -1;
+    }
+}
