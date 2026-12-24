@@ -4274,3 +4274,73 @@ class Solution {
         return result;
     }
 }
+import java.util.*;
+
+class Solution {
+    long mod1 = 1000000007L;
+    long mod2 = 1000000009L;
+    long base = 100001L;
+
+    public int longestCommonSubpath(int n, int[][] paths) {
+        int minLen = Integer.MAX_VALUE;
+        for (int[] path : paths) {
+            minLen = Math.min(minLen, path.length);
+        }
+
+        int left = 0, right = minLen, ans = 0;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (check(paths, mid)) {
+                ans = mid;
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        return ans;
+    }
+
+    private boolean check(int[][] paths, int len) {
+        if (len == 0) return true;
+
+        long pow1 = 1, pow2 = 1;
+        for (int i = 0; i < len; i++) {
+            pow1 = (pow1 * base) % mod1;
+            pow2 = (pow2 * base) % mod2;
+        }
+
+        Set<Long> common = null;
+
+        for (int[] path : paths) {
+            Set<Long> curr = new HashSet<>();
+            long hash1 = 0, hash2 = 0;
+
+            for (int i = 0; i < path.length; i++) {
+                hash1 = (hash1 * base + path[i] + 1) % mod1;
+                hash2 = (hash2 * base + path[i] + 1) % mod2;
+
+                if (i >= len) {
+                    hash1 = (hash1 - (path[i - len] + 1) * pow1 % mod1 + mod1) % mod1;
+                    hash2 = (hash2 - (path[i - len] + 1) * pow2 % mod2 + mod2) % mod2;
+                }
+
+                if (i >= len - 1) {
+                    long combined = (hash1 << 32) ^ hash2;
+                    curr.add(combined);
+                }
+            }
+
+            if (common == null) {
+                common = curr;
+            } else {
+                common.retainAll(curr);
+            }
+
+            if (common.isEmpty()) return false;
+        }
+
+        return true;
+    }
+}
