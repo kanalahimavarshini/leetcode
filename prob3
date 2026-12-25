@@ -4904,3 +4904,7 @@ class Solution {
         return true;
     }
 }
+public long numberOfWeeks(int[] m) {
+    long sum = IntStream.of(m).asLongStream().sum(), max = IntStream.of(m).max().getAsInt();
+    return Math.min(sum, 2 * (sum - max) + 1);
+}
