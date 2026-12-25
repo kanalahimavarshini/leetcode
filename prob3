@@ -4963,3 +4963,76 @@ class Solution {
         return new String(chars, 0, pos);
     }
 }
+package Graphs.Medium;
+
+// Solution Class
+class Solution {
+  // All 8 directions: 4 cardinal + 4 diagonal
+  private static final int[][] direction = {
+      { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 },
+      { 1, 1 }, { 1, -1 }, { -1, 1 }, { -1, -1 }
+  };
+
+  // Method to determine if placing color at (rMove, cMove) is a legal move
+  public boolean checkMove(char[][] board, int rMove, int cMove, char color) {
+    // Guard: placed cell must be free (implied by constraints)
+    if (board[rMove][cMove] != '.') {
+      return false;
+    }
+
+    // Check all 8 directions for at least one valid good line
+    for (int[] dir : direction) {
+      if (this.isGoodLine(board, rMove + dir[0], cMove + dir[1], color, dir, 0)) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  // Walk in direction dir; return true if a good line is found
+  // move = number of opponent pieces passed so far
+  private boolean isGoodLine(char[][] board, int row, int col, char color, int[] dir, int move) {
+    // Out of bounds: line is broken
+    if (row < 0 || row >= 8 || col < 0 || col >= 8) {
+      return false;
+    }
+
+    // Free cell: line is broken
+    if (board[row][col] == '.') {
+      return false;
+    }
+
+    // Same-color terminator: valid only if at least one opponent piece was passed
+    if (board[row][col] == color) {
+      return move >= 1;
+    }
+
+    // Opponent piece: continue walking
+    return this.isGoodLine(board, row + dir[0], col + dir[1], color, dir, move + 1);
+  }
+}
+
+// Main Class
+public class _1958_Check_if_Move_is_Legal {
+  // Main method to test checkMove
+  public static void main(String[] args) {
+    char[][] board = new char[][] {
+        { '.', '.', '.', 'B', '.', '.', '.', '.' },
+        { '.', '.', '.', 'W', '.', '.', '.', '.' },
+        { '.', '.', '.', 'W', '.', '.', '.', '.' },
+        { '.', '.', '.', 'W', '.', '.', '.', '.' },
+        { 'W', 'B', 'B', '.', 'W', 'W', 'W', 'B' },
+        { '.', '.', '.', 'B', '.', '.', '.', '.' },
+        { '.', '.', '.', 'B', '.', '.', '.', '.' },
+        { '.', '.', '.', 'W', '.', '.', '.', '.' }
+    };
+    int rMove = 4;
+    int cMove = 3;
+    char color = 'B';
+
+    boolean result = new Solution().checkMove(board, rMove, cMove, color);
+
+    System.out.println("There is" + (result ? " " : " not ") + "a good line in the board.");
+  }
+}
