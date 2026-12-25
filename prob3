@@ -4685,3 +4685,22 @@ class Solution {
         return ans;
     }
 }
+class Solution {
+    public boolean areOccurrencesEqual(String s) {
+        int[] a = new int[26];
+
+        for(char c : s.toCharArray()){
+            a[c-'a']++;
+        }
+
+        int n = a[s.charAt(0)-'a'];
+
+        for(int i=0;i<26;i++){
+            if(a[i]>0 && a[i]!=n){
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
