@@ -4908,3 +4908,9 @@ public long numberOfWeeks(int[] m) {
     long sum = IntStream.of(m).asLongStream().sum(), max = IntStream.of(m).max().getAsInt();
     return Math.min(sum, 2 * (sum - max) + 1);
 }
+public long minimumPerimeter(long neededApples) {
+    long n = 0;
+    while (2 * n * (n + 1) * (1 + 2 * n) < neededApples)
+        ++n;
+    return  n * 8;
+}
