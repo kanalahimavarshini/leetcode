@@ -5702,3 +5702,21 @@ class Solution {
         return (endsWithZero + endsWithOne + seenZero) % mod;
     }
 }
+class Solution {
+    public int findMiddleIndex(int[] nums) {
+        int totalSum = 0;
+
+        for(int n : nums){
+            totalSum += n;
+        }
+
+        int leftSum = 0;
+
+        for(int i = 0; i < nums.length; i++){
+            leftSum += nums[i];
+            if(totalSum - leftSum == leftSum - nums[i])
+            return i;
+        }
+        return -1;
+    }
+}
