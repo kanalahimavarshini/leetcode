@@ -5951,3 +5951,19 @@ class Solution {
         UF[find(x)] = UF[find(y)];
     }
 }
+class Solution {
+    public String reversePrefix(String word, char ch) {
+        char[] a = word.toCharArray();
+        int i = 0;
+
+        while (i < a.length && a[i] != ch) i++;
+        if(i == word.length()) return word;
+
+        for(int l=0, r=i; l<r; l++, r--) {
+            char temp = a[l];
+            a[l] = a[r];
+            a[r] = temp;
+        }
+        return new String(a);
+    }
+}
