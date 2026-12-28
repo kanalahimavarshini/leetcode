@@ -6026,3 +6026,76 @@ private int palSize(String s, int mask) {
     }
     return res;
 }
+class Solution {
+    List<List<Integer>> adj;
+    int vals[];
+    int nums[];
+    public void helper(int node, int par , int restrict){
+        //base
+        vals[nums[node]] = 1;
+        for(int neigh : adj.get(node)){
+            if(neigh == par) continue;
+            if(neigh == restrict) continue;
+
+            helper(neigh, node , -1);
+        }
+    }
+    public int[] smallestMissingValueSubtree(int[] parents, int[] nums) {
+
+        vals = new int[(int)1e5+1];
+        this.nums = nums;
+        int n = nums.length;
+        adj = new ArrayList<>();
+        for(int i= 0;i < n;i++){
+            adj.add(new ArrayList<>());
+        }
+
+        for(int i = 1; i < n;i++){
+            adj.get(i).add(parents[i]);
+            adj.get(parents[i]).add(i);
+        }
+
+        //if there is no 1 in the tree then sab ke liye answer 1 hoga
+        int node = -1;
+        for(int i = 0; i < n;i++){
+            if(nums[i] == 1){
+                node = i;
+                break;
+            } 
+        }
+        int res[] = new int[n];
+        if(node == -1){
+            Arrays.fill(res , 1);
+            return res;
+        }
+
+        helper(node , parents[node] , -1);
+        int yo = 0;
+        for(int i = 1; i < vals.length;i++){
+            if(vals[i] == 0) {
+                res[node] = i;
+                yo = i; //tells us the progress of current values present
+                break;
+            }
+        }
+        int child = node;
+        node = parents[node];
+        while(node != -1){
+            helper(node , parents[node] , child);
+
+            while(yo <= (int)1e5 && vals[yo] == 1){
+                yo++;
+            }
+
+            res[node] = yo;
+
+            child = node;
+            node = parents[node];
+        }
+        for(int i = 0; i < res.length; i++){
+            if(res[i] == 0) res[i] = 1;
+        }
+
+        return res;
+    }
+}
