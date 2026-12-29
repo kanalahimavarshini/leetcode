@@ -5910,3 +5910,28 @@ class Solution {
         return ops;
     }
 }
+class StockPrice {
+    private int currentStockPrice;
+    private int currentTimestamp;
+    public StockPrice() {
+        currentStockPrice = 0;
+        currentTimestamp = 0;
+    }
+    
+    public void update(int timestamp, int price) {
+        if(timestamp >= currentTimestamp) {
+            currentTimestamp = timestamp;
+            currentStockPrice = price;
+        }
+    }
+    
+    public int current() {
+        return currentStockPrice;
+    }
+    
+    public int maximum() {
+    }
+    
+    public int minimum() {
+    }
+}
