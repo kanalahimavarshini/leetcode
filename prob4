@@ -5853,3 +5853,25 @@ class Solution {
         return sb.toString();
     }
 }
+class Solution {
+    public List<Integer> twoOutOfThree(int[] nums1, int[] nums2, int[] nums3) {
+        Set<Integer> set1 = new HashSet<>();
+        Set<Integer> set2 = new HashSet<>();
+        List<Integer> ans = new ArrayList<>();
+        findMatching(nums1, set1, set2, ans);
+        findMatching(nums2, set1, set2, ans);
+        findMatching(nums3, set1, set2, ans);
+        return ans;
+    }
+
+    private void findMatching(int[] arr, Set<Integer> set1, Set<Integer> set2, List<Integer> ans) {
+        for (int i : arr) {
+            if (!set2.contains(i) && set1.contains(i)) {
+                ans.add(i);
+                set2.add(i);
+            }
+        }
+        for (int i : arr)
+            set1.add(i);
+    }
+}
