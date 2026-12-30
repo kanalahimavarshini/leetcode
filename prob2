@@ -4644,3 +4644,52 @@ class Solution {
         findLeaves(node.right, tmp, leaves, map);
     }
 }
+class Solution {
+    public int networkBecomesIdle(int[][] edges, int[] patience) {
+        int n = patience.length;
+        List<List<Integer>> adj = new ArrayList<>();
+        for(int i=0;i<n;i++)
+          adj.add(new ArrayList<>());
+
+        for(int i=0;i<edges.length;i++)
+        {
+            adj.get(edges[i][0]).add(edges[i][1]);
+            adj.get(edges[i][1]).add(edges[i][0]);
+        }
+
+        int distance[] = new int[n];
+        int vis[] = new int[n];
+        Queue<Integer> q = new LinkedList<>();
+        q.add(0);
+        while(!q.isEmpty())
+        {
+            int node = q.poll();
+            vis[node]=1;
+            for(int neighbor : adj.get(node))
+                {
+                    if(vis[neighbor]==0)
+                    {
+                        vis[neighbor]=1;
+                        q.add(neighbor);
+                        distance[neighbor]=1+distance[node];
+                    }
+                }
+        }
+        int maxTime = 0;
+        for(int i=1;i<n;i++)
+        {
+            int resendTime = time(distance[i],patience[i]);
+            int total = resendTime + 2*distance[i];
+            maxTime = Math.max(maxTime,total);
+        }
+        return maxTime+1;
+    }
+    int time(int d,int p)
+    {
+        if(p >= 2*d)return 0;
+
+        if(2*d % p == 0)return 2*d-p;
+
+        return 2*d - (2*d)%p;
+    }
+}
