@@ -4752,3 +4752,25 @@ class Solution {
         return count;
     }
 }
+import java.util.StringTokenizer;
+class Solution {
+    public boolean areNumbersAscending(String s) {
+        int prev=0, cur=0;
+        StringTokenizer tokens = new StringTokenizer(s);
+        while(tokens.hasMoreTokens()) {
+            String nxtToken="";
+            nxtToken = tokens.nextToken();
+            if (Character.isDigit(nxtToken.charAt(0))) {
+                cur = Integer.parseInt(nxtToken);
+                if (prev<cur) {
+                    prev = cur;
+                    continue;
+                }
+                else {
+                    return false;
+                }
+            }
+        }
+        return true;       
+    }
+}
