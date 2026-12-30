@@ -4820,3 +4820,77 @@ class Solution {
         return pick + noPick;
     }
 }
+class Solution {
+
+    public int secondMinimum(int n, int[][] edges, int time, int change) {
+
+        List<List<Integer>> graph = new ArrayList<>();
+
+        for (int i = 0; i <= n; i++) {
+            graph.add(new ArrayList<>());
+        }
+
+        for (int[] e : edges) {
+            int u = e[0];
+            int v = e[1];
+
+            graph.get(u).add(v);
+            graph.get(v).add(u);
+        }
+
+        int[] dist1 = new int[n + 1];
+        int[] dist2 = new int[n + 1];
+
+        Arrays.fill(dist1, Integer.MAX_VALUE);
+        Arrays.fill(dist2, Integer.MAX_VALUE);
+
+        Queue<int[]> q = new LinkedList<>();
+
+        q.offer(new int[]{1, 0});
+        dist1[1] = 0;
+
+        while (!q.isEmpty()) {
+
+            int[] cur = q.poll();
+
+            int node = cur[0];
+            int d = cur[1];
+
+            for (int nei : graph.get(node)) {
+
+                int newDist = d + 1;
+
+                if (newDist < dist1[nei]) {
+
+                    dist2[nei] = dist1[nei];
+                    dist1[nei] = newDist;
+
+                    q.offer(new int[]{nei, newDist});
+                }
+                else if (newDist > dist1[nei] &&
+                         newDist < dist2[nei]) {
+
+                    dist2[nei] = newDist;
+
+                    q.offer(new int[]{nei, newDist});
+                }
+            }
+        }
+
+        int steps = dist2[n];
+
+        int currentTime = 0;
+
+        for (int i = 0; i < steps; i++) {
+
+            if ((currentTime / change) % 2 == 1) {
+                currentTime +=
+                    change - (currentTime % change);
+            }
+
+            currentTime += time;
+        }
+
+        return currentTime;
+    }
+}
