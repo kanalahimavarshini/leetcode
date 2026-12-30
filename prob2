@@ -4803,3 +4803,20 @@ class Bank {
         return true;
     }
 }
+class Solution {
+    public int countMaxOrSubsets(int[] nums) {
+        int targ = 0;
+
+        for(int c : nums) targ |= c;
+        return recur(0, nums, 0, targ);
+    }
+
+    public int recur(int index, int[] nums, int curr, int targ) {
+        if(index == nums.length) return curr == targ ? 1 : 0;
+
+        int pick = recur(index+1, nums, curr | nums[index], targ);
+        int noPick = recur(index+1, nums, curr, targ);
+
+        return pick + noPick;
+    }
+}
