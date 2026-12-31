@@ -5561,3 +5561,58 @@ class Solution {
         return total;
     }
 }
+class Solution {
+    public ListNode reverseEvenLengthGroups(ListNode head) {
+        if(head.next==null) return head;
+        int grp = 0;
+        int curr = 0;
+
+        // Stores prev and start for every group
+        ListNode prev = null;
+        ListNode start = null;
+        ListNode node = head;
+
+        while(node!=null) {
+            ListNode next = node.next;
+            curr++;
+
+            // start gets updated when curr is 1
+            if(curr==1) start = node;
+
+            // if curr>grp means new group's end so reverse list from start till current node
+            if(curr>grp) {
+                grp = curr;
+                curr = 0;
+                if((grp&1)!=1) {
+                    prev.next = reverse(start, node.next);
+                    prev = start;
+                }else {
+                    prev = node;
+                }
+            }
+            node = next;
+        }
+
+        // Reverse last group if curr is even only
+        if(curr!=0 && (curr&1)!=1) {
+            prev.next = reverse(start, node);
+        }
+
+        return head;
+    }
+    // Function for reversing the nodes from start till before end
+    public ListNode reverse(ListNode start, ListNode end) {
+        ListNode prev = end;
+        ListNode pres = start;
+        ListNode next = start.next;
+        while(pres!=end) {
+            pres.next = prev;
+            prev = pres;
+            pres = next;
+            if(next!=null) {
+                next = next.next;
+            }
+        }
+        return prev;
+    }
+}
