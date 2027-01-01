@@ -5776,3 +5776,29 @@ class Solution {
         return count - pairs;
     }
 }
+class Solution {
+    public int minCost(int[] startPos, int[] homePos, int[] rowCosts, int[] colCosts) {
+        int cost = 0;
+        
+        // coloum cost 
+        int stCol = Math.min(startPos[1] , homePos[1]);
+        int endCol = Math.max(startPos[1] , homePos[1]);
+
+        for(int i = stCol ;i<=endCol;i++){
+            cost += colCosts[i];
+        }
+
+        // row cost 
+        int stRow = Math.min(startPos[0] , homePos[0]);
+        int endRow = Math.max(startPos[0] , homePos[0]);
+
+        for(int i = stRow ; i <= endRow;i++){
+            cost += rowCosts[i];
+        }
+
+        cost -= colCosts[startPos[1]];
+        cost -= rowCosts[startPos[0]];
+
+        return cost;
+    }
+}
